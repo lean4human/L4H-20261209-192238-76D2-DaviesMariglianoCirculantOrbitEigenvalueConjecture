@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite uncoloured simple undirected circulant graph $G$",
+      "id": "finite-simple-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A circulant graph has a nonempty vertex set $V$ and admits a graph automorphism that permutes all of $V$ in a single cycle.",
+      "id": "single-cycle",
+      "lean_fragment": "0 < n ∧ ∃ σ : G ≃g G, Equiv.Perm.IsCycleOn σ.toEquiv Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[u,v]$ for an unordered pair, where $[u,v]=[v,u]$ and $[v,v]$ is allowed.",
+      "id": "unordered-pairs",
+      "lean_fragment": "Set (Set (Sym2 (Fin n)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $\\sigma\\in\\operatorname{Aut}(G)$ acts by $[u,v]\\mapsto[\\sigma(u),\\sigma(v)]$.",
+      "id": "full-automorphism-orbits",
+      "lean_fragment": "Set.range (fun p : Sym2 (Fin n) => Set.range (fun σ : G ≃g G => Sym2.map σ p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The uncoloured adjacency matrix is the real symmetric zero-one matrix whose $(u,v)$ entry is $1$ exactly when $u$ and $v$ are adjacent. Eigenvalues are counted without multiplicity.",
+      "id": "distinct-adjacency-eigenvalues",
+      "lean_fragment": "Nat.card (Module.End.Eigenvalues (G.adjMatrix ℝ).mulVecLin)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether $s(G)=r(G)$ for every such graph $G$.",
+      "id": "universal-equality",
+      "lean_fragment": "DaviesMariglianoTarget.IsCirculant G →\n      Nat.card (DaviesMariglianoTarget.pairOrbits G) =\n        DaviesMariglianoTarget.eigenvalueCount G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c003962dc764f4d6f06cd1f0ab9ae8e717ae1f0a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the universal equality over finite simple graphs by using a whole-vertex cyclic automorphism, the action of all graph automorphisms on pairs with repetition, and the set of distinct real adjacency eigenvalues. The registered proposition accepts a proof or a disproof of this equality as quantified.",
+      "credit": "Isobel Davies and Orlando Marigliano posed Conjecture 4.4 in Coloured Graphical Models and their Symmetries. The reviewed arXiv v5 is dated 13 January 2025. The full disproof is credited to the fixed TrureTuring declaration DaviesMariglianoCirculantOrbits.result.",
+      "motivation": "For uniform coloured graphs in the setting of the pencil argument in §3, equality of the orbit and eigenvalue counts characterizes when graph symmetries generate the entire linear part of the reciprocal-variety ideal. Conjecture 4.4 asks whether the circulant condition forces that equality.",
+      "statement": "For a finite uncoloured simple undirected circulant graph $G$, let $s(G)$ count the orbits of its full automorphism group on unordered vertex pairs, including diagonal pairs, and let $r(G)$ count the distinct eigenvalues of its adjacency matrix. Determine whether $s(G)=r(G)$ for every such graph $G$.",
+      "title": "Davies–Marigliano Conjecture 4.4 on pair orbits and eigenvalues of circulant graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标遍历所有有限简单图，以作用于整个顶点集的单个循环刻画循环图，以完整自同构群计算允许重复的无序顶点对的轨道，并以实邻接算子的特征值集合计数。该登记命题允许提交完整的证明或否证。",
+      "credit": "Isobel Davies 与 Orlando Marigliano 在《Coloured Graphical Models and their Symmetries》中提出猜想 4.4，核读的 arXiv v5 标注日期为 2025 年 1 月 13 日。完整否证归于 TrureTuring 固定声明 DaviesMariglianoCirculantOrbits.result。",
+      "motivation": "论文第 3 节对一致着色图使用矩阵束论证时，轨道数与不同特征值个数相等，等价于图的对称性生成倒数簇理想的全部线性部分。猜想 4.4 询问循环图条件能否保证该等式。",
+      "statement": "对有限无色简单无向循环图 $G$，令 $s(G)$ 为其完整自同构群在无序顶点对（包括对角顶点对）上的轨道数，令 $r(G)$ 为其邻接矩阵的不同特征值个数。判断是否每个这样的图 $G$ 都满足 $s(G)=r(G)$。",
+      "title": "Davies–Marigliano 猜想 4.4：循环图的顶点对轨道与特征值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192238-76D2-DaviesMariglianoCirculantOrbitEigenvalueConjecture",
+  "review_scope": {
+    "boundary_cases": "The empty graph is excluded by positive order, while a one-vertex graph with the identity permutation satisfies the single-cycle convention. Diagonal vertex pairs and the zero adjacency eigenvalue are retained where present.",
+    "correspondence": {
+      "conclusion": "The number of orbits of the full automorphism group on unordered vertex pairs equals the number of distinct eigenvalues of the graph's adjacency matrix.",
+      "correspondence": "Fin n labels the vertices, SimpleGraph gives symmetric irreflexive adjacency, and IsCycleOn is applied to Set.univ. The nested ranges form the full-action orbit sets on Sym2, and the eigenvalue set counts scalar values once.",
+      "definitions": "The notation on page 2 specifies the simple undirected graph and the zero-one adjacency matrix. Corollary 3.3 on page 7 gives the entrywise action on unordered pairs and counts the diagonal pairs.",
+      "hypotheses": "The graph is finite, simple, undirected and uncoloured. It has a nonempty vertex set and an automorphism whose vertex permutation is a single cycle on the entire set.",
+      "reviewer": "site-review-JQDMT_GuR0gHcS6BP1P_bBLJYccAaVpp4BSulubUqqI",
+      "scope": "The target is the positive universal proposition of Conjecture 4.4. The paper's four positive families and the separate questions on coloured cycles and quadratic generators have their own scopes.",
+      "source_statement": "Conjecture 4.4 on printed and PDF page 11 asks whether every uncoloured circulant graph has equally many unordered-pair orbits and distinct adjacency eigenvalues."
+    },
+    "dependencies": "The target imports Mathlib for finite vertex types, graph isomorphisms, cyclic permutations, symmetric squares, adjacency matrices and eigenspaces. The target uses only those definitions and its own definitions.",
+    "domains": "The graph parameter ranges over SimpleGraph (Fin n) at every natural order. The orbit construction ranges over Sym2 (Fin n), and the adjacency endomorphism acts on real-valued vertex vectors.",
+    "nonvacuity": "For instance, the two vertices of the single-edge graph can be exchanged by a graph automorphism, so the circulant antecedent holds at order two.",
+    "preparer": "site-publication-c003962dc764f4d6f06cd1f0ab9ae8e717ae1f0a",
+    "reviewer": "site-review-JQDMT_GuR0gHcS6BP1P_bBLJYccAaVpp4BSulubUqqI",
+    "source_sha256": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0",
+    "target_digest": "f229a3a73c1b990a1709955ebd1c5ac4cf12e2d19059fbb3b972055f331e7782"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Isobel Davies",
+      "Orlando Marigliano"
+    ],
+    "locator": "§4, Conjecture 4.4 and the preceding definition of a circulant graph, printed and PDF p. 11.",
+    "path": "README.md",
+    "prior_credit": "Davies and Marigliano posed the universal equality in Conjecture 4.4 after proving it for the four families in Theorem 3.4. The cited TrureTuring Lean declaration refutes the full conjecture using the 30-vertex Cartesian product of the complete graphs of orders 2, 3 and 5.",
+    "revision": "c003962dc764f4d6f06cd1f0ab9ae8e717ae1f0a",
+    "sha256": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0"
+  },
+  "source_digest": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0",
+  "sources": {
+    "README.md": {
+      "sha256": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A graph automorphism acts as a single cycle on the entire vertex set. -/\ndef DaviesMariglianoTarget.IsCirculant {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  0 < n ∧ ∃ σ : G ≃g G, Equiv.Perm.IsCycleOn σ.toEquiv Set.univ\n\n/-- Orbits of all unordered vertex pairs, including diagonal pairs. -/\ndef DaviesMariglianoTarget.pairOrbits {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Set (Set (Sym2 (Fin n))) :=\n  Set.range (fun p : Sym2 (Fin n) => Set.range (fun σ : G ≃g G => Sym2.map σ p))\n\n/-- The number of distinct real eigenvalues of the adjacency matrix. -/\nnoncomputable def DaviesMariglianoTarget.eigenvalueCount {n : ℕ} (G : SimpleGraph (Fin n)) :\n    ℕ := by\n  classical\n  exact Nat.card (Module.End.Eigenvalues (G.adjMatrix ℝ).mulVecLin)\n\n/-- Davies–Marigliano Conjecture 4.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    DaviesMariglianoTarget.IsCirculant G →\n      Nat.card (DaviesMariglianoTarget.pairOrbits G) =\n        DaviesMariglianoTarget.eigenvalueCount G\n",
+    "state": "preparing",
+    "target_digest": "f229a3a73c1b990a1709955ebd1c5ac4cf12e2d19059fbb3b972055f331e7782"
+  },
+  "target_id": "proposition"
+}
