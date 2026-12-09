@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192238-76D2-DaviesMariglianoCirculantOrbitEigenvalueConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite uncoloured simple undirected circulant graph $G$, let $s(G)$ count the orbits of its full automorphism group on unordered vertex pairs, including diagonal pairs, and let $r(G)$ count the distinct eigenvalues of its adjacency matrix. Determine whether $s(G)=r(G)$ for every such graph $G$.",
+          "title": "Davies–Marigliano Conjecture 4.4 on pair orbits and eigenvalues of circulant graphs",
+          "value": "In the uniform-colour setting of §3, equality of these counts characterizes when graph symmetries generate all linear relations in the ideal of the reciprocal variety."
+        },
+        "zh": {
+          "statement": "对有限无色简单无向循环图 $G$，令 $s(G)$ 为其完整自同构群在无序顶点对（包括对角顶点对）上的轨道数，令 $r(G)$ 为其邻接矩阵的不同特征值个数。判断是否每个这样的图 $G$ 都满足 $s(G)=r(G)$。",
+          "title": "Davies–Marigliano 猜想 4.4：循环图的顶点对轨道与特征值",
+          "value": "在第 3 节的一致着色情形中，这两个数是否相等，刻画了图的对称性是否生成倒数簇理想中的所有线性关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Isobel Davies",
+          "Orlando Marigliano"
+        ],
+        "locator": "§4, Conjecture 4.4 and the preceding definition of a circulant graph, printed and PDF p. 11.",
+        "path": "README.md",
+        "prior_credit": "Davies and Marigliano posed the universal equality in Conjecture 4.4 after proving it for the four families in Theorem 3.4. The cited TrureTuring Lean declaration refutes the full conjecture using the 30-vertex Cartesian product of the complete graphs of orders 2, 3 and 5.",
+        "revision": "c003962dc764f4d6f06cd1f0ab9ae8e717ae1f0a",
+        "sha256": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0"
+      },
+      "state": "preparing",
+      "target_digest": "f229a3a73c1b990a1709955ebd1c5ac4cf12e2d19059fbb3b972055f331e7782"
+    }
+  }
 }
