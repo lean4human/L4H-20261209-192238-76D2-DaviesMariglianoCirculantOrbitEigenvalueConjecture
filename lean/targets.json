@@ -24,6 +24,30 @@
           "value": "在第 3 节的一致着色情形中，这两个数是否相等，刻画了图的对称性是否生成倒数簇理想中的所有线性关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph is excluded by positive order, while a one-vertex graph with the identity permutation satisfies the single-cycle convention. Diagonal vertex pairs and the zero adjacency eigenvalue are retained where present.",
+        "correspondence": {
+          "conclusion": "The number of orbits of the full automorphism group on unordered vertex pairs equals the number of distinct eigenvalues of the graph's adjacency matrix.",
+          "correspondence": "Fin n labels the vertices, SimpleGraph gives symmetric irreflexive adjacency, and IsCycleOn is applied to Set.univ. The nested ranges form the full-action orbit sets on Sym2, and the eigenvalue set counts scalar values once.",
+          "definitions": "The notation on page 2 specifies the simple undirected graph and the zero-one adjacency matrix. Corollary 3.3 on page 7 gives the entrywise action on unordered pairs and counts the diagonal pairs.",
+          "hypotheses": "The graph is finite, simple, undirected and uncoloured. It has a nonempty vertex set and an automorphism whose vertex permutation is a single cycle on the entire set.",
+          "reviewer": "site-review-JQDMT_GuR0gHcS6BP1P_bBLJYccAaVpp4BSulubUqqI",
+          "scope": "The target is the positive universal proposition of Conjecture 4.4. The paper's four positive families and the separate questions on coloured cycles and quadratic generators have their own scopes.",
+          "source_statement": "Conjecture 4.4 on printed and PDF page 11 asks whether every uncoloured circulant graph has equally many unordered-pair orbits and distinct adjacency eigenvalues."
+        },
+        "dependencies": "The target imports Mathlib for finite vertex types, graph isomorphisms, cyclic permutations, symmetric squares, adjacency matrices and eigenspaces. The target uses only those definitions and its own definitions.",
+        "domains": "The graph parameter ranges over SimpleGraph (Fin n) at every natural order. The orbit construction ranges over Sym2 (Fin n), and the adjacency endomorphism acts on real-valued vertex vectors.",
+        "evidence": {
+          "audit_sha256": "208b18d87eaa4778f72d2c2dd9b6a3d603b1d19ab89b58a31165b16c48986a11",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e42044c5096afaa8b032385e913bc9f8cc7db8b796db5223fe0836645900b20"
+        },
+        "nonvacuity": "For instance, the two vertices of the single-edge graph can be exchanged by a graph automorphism, so the circulant antecedent holds at order two.",
+        "preparer": "site-publication-c003962dc764f4d6f06cd1f0ab9ae8e717ae1f0a",
+        "reviewer": "site-review-JQDMT_GuR0gHcS6BP1P_bBLJYccAaVpp4BSulubUqqI",
+        "source_sha256": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0",
+        "target_digest": "f229a3a73c1b990a1709955ebd1c5ac4cf12e2d19059fbb3b972055f331e7782"
+      },
       "source": {
         "authors": [
           "Isobel Davies",
@@ -35,7 +59,7 @@
         "revision": "c003962dc764f4d6f06cd1f0ab9ae8e717ae1f0a",
         "sha256": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f229a3a73c1b990a1709955ebd1c5ac4cf12e2d19059fbb3b972055f331e7782"
     }
   }
