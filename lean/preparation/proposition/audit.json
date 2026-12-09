@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero lies in the outer quantifier, and the positivity requirement in IsCirculant rules it out of the hypothesis.",
+      "clause": "finite-simple-domain",
+      "conclusion": "The final equality is imposed on each graph in the quantified domain for which the circulant antecedent holds.",
+      "definitions": "A SimpleGraph supplies an irreflexive symmetric adjacency relation and carries no vertex or edge colours.",
+      "dependencies": "Mathlib's Fin labels a vertex set of size n, and transporting adjacency along a vertex bijection preserves the quantities in the claim.",
+      "hypotheses": "The domain admits all finite simple undirected graphs by relabelling. The circulant hypothesis applies within that domain.",
+      "nonvacuity": "The single-edge graph at order two satisfies the circulant antecedent by its vertex transposition.",
+      "quantifiers": "Every natural order is quantified, and at each order every simple graph on Fin n is in scope.",
+      "scope_and_credit": "The paper's notation on page 2 fixes the graph convention and Conjecture 4.4 on page 11 specifies the uncoloured circulant family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has the identity as a cycle of length one. A graph of order zero fails the positive-order requirement.",
+      "clause": "single-cycle",
+      "conclusion": "The existence of this full cycle triggers the equality for that graph. The orbit count uses the full group.",
+      "definitions": "A graph self-isomorphism preserves adjacency, and IsCycleOn on Set.univ tests the corresponding permutation on the full vertex set.",
+      "dependencies": "The definition uses Mathlib graph self-isomorphisms and the cycle predicate on the whole underlying vertex set.",
+      "hypotheses": "The positivity conjunct makes explicit that a single vertex cycle has positive length, as in the source's cyclic permutation convention.",
+      "nonvacuity": "The transposition of the vertices in the two-vertex single-edge graph is a whole-set cycle and preserves its graph.",
+      "quantifiers": "For each quantified graph the antecedent asks for one automorphism with a cycle covering all vertices.",
+      "scope_and_credit": "The definition in the paragraph immediately preceding Conjecture 4.4 on page 11 uses a cyclic permutation of the graph's vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton, the sole pair is diagonal. For a larger vertex set, diagonal and off-diagonal pairs coexist in the action.",
+      "clause": "unordered-pairs",
+      "conclusion": "Each domain element is an unordered pair and the outer range collects the orbits containing those elements.",
+      "definitions": "Mathlib's symmetric square identifies the pair obtained by swapping the entries and retains the repeated-entry pairs.",
+      "dependencies": "Sym2 provides exactly the pair domain used by Sym2.map, and the paper's unordered pair count is the binomial coefficient with top n plus one and bottom two.",
+      "hypotheses": "The vertex type comes from the finite graph. Pair membership imposes no condition of adjacency or distinctness.",
+      "nonvacuity": "At positive order a vertex yields a diagonal pair, and the identity automorphism places it in its own orbit set.",
+      "quantifiers": "All unordered pairs of vertices are admitted, including a pair formed by the same vertex twice.",
+      "scope_and_credit": "Corollary 3.3 and its proof on page 7 give the pair set used in Conjecture 4.4 and its size confirms the diagonal convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertex permutations preserve equality of the two entries, so diagonal pairs stay diagonal under the action.",
+      "clause": "full-automorphism-orbits",
+      "conclusion": "The inner range is the orbit of the representative, and equal orbit sets occur once as elements of the outer set.",
+      "definitions": "Sym2.map applies the same vertex permutation to both inputs, which is the entrywise action on unordered pairs.",
+      "dependencies": "Graph self-isomorphisms are exactly the elements of the full automorphism group. Finiteness of the pair domain makes its image a finite collection.",
+      "hypotheses": "The action allows any automorphism of the underlying simple graph. Its definition uses no chosen circulant witness.",
+      "nonvacuity": "The identity automorphism fixes every pair, so each orbit is inhabited. At positive order the set of orbits is inhabited as well.",
+      "quantifiers": "The outer range takes every unordered pair as a representative, and the inner range varies over every graph self-isomorphism.",
+      "scope_and_credit": "Corollary 3.3 names the entrywise Aut(G) action on page 7, and Conjecture 4.4 invokes that action on page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero contributes whenever it is an eigenvalue. The one-vertex loopless adjacency is the zero matrix and has the sole eigenvalue zero.",
+      "clause": "distinct-adjacency-eigenvalues",
+      "conclusion": "Nat.card counts each scalar in the eigenvalue set once, as required for the right side of the asserted equality.",
+      "definitions": "The real zero-one adjacency matrix induces the linear map by matrix-vector multiplication. Its eigenvalue set contains distinct scalars.",
+      "dependencies": "Mathlib's adjMatrix, mulVecLin and Module.End.Eigenvalues express the adjacency matrix, its associated real map and its spectrum of scalar values.",
+      "hypotheses": "Simple undirected adjacency gives a symmetric real matrix with zero diagonal, so all of its eigenvalues are real.",
+      "nonvacuity": "The two-vertex single-edge graph has real adjacency eigenvalues one and minus one and is an admissible circulant example.",
+      "quantifiers": "The eigenvalue set ranges over all real scalars that are eigenvalues of the given graph's adjacency endomorphism.",
+      "scope_and_credit": "The paper's Notation on page 2 fixes the uncoloured adjacency matrix. Section 3 defines the distinct-value count used by Conjecture 4.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication handles admissible singleton graphs and excludes the empty graph by using the same positive-order antecedent at every order.",
+      "clause": "universal-equality",
+      "conclusion": "wishpool_target_prop states the equality in the affirmative. A disproof has the type given by its negation.",
+      "definitions": "The left natural number is the cardinality of the set of orbit sets, and the right natural number counts distinct adjacency eigenvalues.",
+      "dependencies": "The two counts come directly from the target definitions. The fixed upstream result supplies a proof of the negation with the same definition bodies.",
+      "hypotheses": "The antecedent is the sole graph restriction beyond the finite simple graph domain. It states positive order and one cycle on all vertices.",
+      "nonvacuity": "The circulant antecedent is satisfied by finite cycles and, in the pinned upstream result, by a graph of order thirty that refutes the equality.",
+      "quantifiers": "The equality is asserted for every finite simple uncoloured graph admitting the circulant automorphism.",
+      "scope_and_credit": "Davies and Marigliano posed the universal claim in Conjecture 4.4. The separately credited TrureTuring result refutes that claim in full.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e42044c5096afaa8b032385e913bc9f8cc7db8b796db5223fe0836645900b20",
+  "repository": "lean4human/L4H-20261209-192238-76D2-DaviesMariglianoCirculantOrbitEigenvalueConjecture",
+  "reviewer_operation": "site-review-JQDMT_GuR0gHcS6BP1P_bBLJYccAaVpp4BSulubUqqI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean cover the finite uncoloured simple graph domain, a single cycle on all vertices, unordered pairs with repetition, the full automorphism action, the distinct spectrum of the uncoloured adjacency matrix, and the universal equality of the two counts. These are the graph convention on page 2, the pair action and count in Corollary 3.3 on page 7, and the hypothesis and conclusion of Conjecture 4.4 on page 11. The source and target preserve the full quantifier, while the proof interface supports the positive proposition and its negation.",
+  "source_digest": "22374b0cbbe4d04ddd2e2d8675c44015dc1c19a0863033e967512ea10cd6aba0",
+  "target_id": "proposition"
+}
